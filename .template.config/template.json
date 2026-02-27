@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Polymorphism Tech",
+  "classifications": ["Web", "API", "VSA", "Minimal API", "Clean Architecture"],
+  "identity": "Polymorphism.VerticalSliceArchitecture.CSharp",
+  "name": "Vertical Slice Architecture API",
+  "shortName": "vsa",
+  "description": "A .NET 10 Minimal API project using Vertical Slice Architecture. Each feature is a self-contained vertical slice (Handler + Validator + Endpoint). No MediatR, no service layers — just IHandler<TRequest, TResponse> with FluentValidation decorators and Scrutor assembly scanning.",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "sourceName": "VerticalSliceArchitectureTemplate",
+  "preferNameDirectory": true,
+  "symbols": {
+    "Framework": {
+      "type": "parameter",
+      "description": "The target framework for the project.",
+      "datatype": "choice",
+      "choices": [
+        {
+          "choice": "net10.0",
+          "description": ".NET 10.0"
+        },
+        {
+          "choice": "net9.0",
+          "description": ".NET 9.0"
+        }
+      ],
+      "defaultValue": "net10.0",
+      "replaces": "net10.0"
+    },
+    "Database": {
+      "type": "parameter",
+      "description": "The database provider to use.",
+      "datatype": "choice",
+      "choices": [
+        {
+          "choice": "sqlserver",
+          "description": "Microsoft SQL Server"
+        },
+        {
+          "choice": "postgresql",
+          "description": "PostgreSQL (Npgsql)"
+        },
+        {
+          "choice": "sqlite",
+          "description": "SQLite (local dev)"
+        }
+      ],
+      "defaultValue": "sqlserver"
+    }
+  }
+}
